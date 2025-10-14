@@ -62,7 +62,7 @@ const shapes = computed(() => {
     const rules = schema.rules as ZodTypeAny;
 
     let typeName = '';
-    if (rules && !isString(rules)) {
+    if (rules && !isString(rules) && rules._def) {
       typeName = rules._def.typeName;
     }
 

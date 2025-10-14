@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"D:\\project\\vue\\vva\\apps\\web-antd\\src\\views\\system\\api\\modules\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

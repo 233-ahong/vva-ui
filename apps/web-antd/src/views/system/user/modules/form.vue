@@ -14,78 +14,78 @@ const emits = defineEmits(['success']);
 
 const formData = ref<SystemUserApi.User>();
 
-const roleOptions = ref<Array<{ label: string; value: string | number }>>([]);
+const roleOptions = ref<Array<{ label: string; value: number | string }>>([]);
 
 const id = ref();
 
 const schema = computed((): VbenFormSchema[] => {
-    const isEdit = !!id.value;
-    return [
-      {
-        component: 'Input',
-        componentProps: {
-          disabled: isEdit,
-          placeholder: $t('system.user.usernamePlaceholder'),
-        },
-        fieldName: 'username',
-        label: $t('system.user.username'),
-        rules: 'required',
+  const isEdit = !!id.value;
+  return [
+    {
+      component: 'Input',
+      componentProps: {
+        disabled: isEdit,
+        placeholder: $t('system.user.usernamePlaceholder'),
       },
-      {
-        component: 'Input',
-        componentProps: {
-          placeholder: $t('system.user.realNamePlaceholder'),
-        },
-        fieldName: 'name',
-        label: $t('system.user.realName'),
-        rules: 'required',
+      fieldName: 'username',
+      label: $t('system.user.username'),
+      rules: 'required',
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('system.user.realNamePlaceholder'),
       },
-      {
-        component: 'Input',
-        componentProps: {
-          placeholder: $t('system.user.emailPlaceholder'),
-        },
-        fieldName: 'email',
-        label: $t('system.user.email'),
-        rules: 'required|email',
+      fieldName: 'name',
+      label: $t('system.user.realName'),
+      rules: 'required',
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: $t('system.user.emailPlaceholder'),
       },
-      {
-        component: 'Input',
-        componentProps: {
-          placeholder: isEdit
-            ? $t('system.user.passwordPlaceholderEdit')
-            : $t('system.user.passwordPlaceholder'),
-          type: 'password',
-        },
-        fieldName: 'password',
-        label: $t('system.user.password'),
-        rules: isEdit ? 'min:6' : 'required|min:6',
+      fieldName: 'email',
+      label: $t('system.user.email'),
+      rules: 'required|email',
+    },
+    {
+      component: 'Input',
+      componentProps: {
+        placeholder: isEdit
+          ? $t('system.user.passwordPlaceholderEdit')
+          : $t('system.user.passwordPlaceholder'),
+        type: 'password',
       },
-      {
-        component: 'RadioGroup',
-        componentProps: {
-          buttonStyle: 'solid',
-          options: [
-            { label: $t('common.enabled'), value: 1 },
-            { label: $t('common.disabled'), value: 0 },
-          ],
-          optionType: 'button',
-        },
-        defaultValue: 1,
-        fieldName: 'status',
-        label: $t('system.user.status'),
+      fieldName: 'password',
+      label: $t('system.user.password'),
+      rules: isEdit ? 'min:6' : 'required|min:6',
+    },
+    {
+      component: 'RadioGroup',
+      componentProps: {
+        buttonStyle: 'solid',
+        options: [
+          { label: $t('common.enabled'), value: 1 },
+          { label: $t('common.disabled'), value: 0 },
+        ],
+        optionType: 'button',
       },
-      {
-        component: 'CheckboxGroup',
-        componentProps: {
-          options: roleOptions.value,
-        },
-        fieldName: 'roleIds',
-        formItemClass: 'items-start',
-        label: $t('system.user.roles'),
+      defaultValue: 1,
+      fieldName: 'status',
+      label: $t('system.user.status'),
+    },
+    {
+      component: 'CheckboxGroup',
+      componentProps: {
+        options: roleOptions.value,
       },
-    ];
-  });
+      fieldName: 'roleIds',
+      formItemClass: 'items-start',
+      label: $t('system.user.roles'),
+    },
+  ];
+});
 
 const [Form, formApi] = useVbenForm({
   commonConfig: {

@@ -115,7 +115,7 @@ const [Form, formApi] = useVbenForm({
     colon: true,
     formItemClass: 'col-span-2 md:col-span-1',
   },
-  schema,
+  schema: schema.value,
   showDefaultActions: false,
   wrapperClass: 'grid-cols-2 gap-x-4',
 });

@@ -14,18 +14,11 @@ const emits = defineEmits(['success']);
 
 const formData = ref<SystemUserApi.User>();
 
-const roleOptions = ref<Array<{ label: string; value: number }>>([]);
+const roleOptions = ref<Array<{ label: string; value: string | number }>>([]);
 
 const id = ref();
 
-const [Form, formApi] = useVbenForm({
-  commonConfig: {
-    componentProps: {
-      class: 'w-full',
-    },
-  },
-  layout: 'horizontal',
-  schema: computed((): VbenFormSchema[] => {
+const schema = computed((): VbenFormSchema[] => {
     const isEdit = !!id.value;
     return [
       {
@@ -92,7 +85,16 @@ const [Form, formApi] = useVbenForm({
         label: $t('system.user.roles'),
       },
     ];
-  }),
+  });
+
+const [Form, formApi] = useVbenForm({
+  commonConfig: {
+    componentProps: {
+      class: 'w-full',
+    },
+  },
+  layout: 'horizontal',
+  schema: schema.value,
   showDefaultActions: false,
   wrapperClass: 'grid-cols-1',
 });
@@ -110,9 +112,28 @@ const [Drawer, drawerApi] = useVbenDrawer({
 
     drawerApi.lock();
     try {
-      await (id.value
-        ? updateUser(Number(id.value), values)
-        : createUser(values));
+      if (id.value) {
+        // For update, we need to cast to UserUpdateRequest
+        const updateData: SystemUserApi.UserUpdateRequest = {
+          username: values.username,
+          email: values.email,
+          password: values.password,
+          name: values.name,
+          status: values.status as 0 | 1,
+        };
+        await updateUser(Number(id.value), updateData);
+      } else {
+        // For create, cast to UserCreateRequest
+        const createData: SystemUserApi.UserCreateRequest = {
+          username: values.username,
+          email: values.email,
+          password: values.password,
+          name: values.name,
+          status: values.status as 0 | 1,
+          roleIds: values.roleIds,
+        };
+        await createUser(createData);
+      }
       emits('success');
       drawerApi.close();
     } catch {
@@ -159,7 +180,7 @@ async function loadRoles() {
       page: 1,
       pageSize: 100,
     });
-    roleOptions.value = response.items.map((role) => ({
+    roleOptions.value = response.map((role) => ({
       label: role.name,
       value: role.id,
     }));

@@ -86,7 +86,7 @@ function confirm(content: string, title: string) {
   });
 }
 
-async function onStatusChange(newStatus: number, row: SystemUserApi.User) {
+async function onStatusChange(newStatus: 0 | 1, row: SystemUserApi.User) {
   const status: Recordable<string> = {
     0: '禁用',
     1: '启用',
